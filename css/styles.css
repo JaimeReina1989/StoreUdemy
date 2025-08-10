@@ -1,0 +1,256 @@
+:root{
+    --primario:#9C27B0;
+    --primarioOscuro: #89119D;
+    --secundario: #FFCE00;
+    --secundarioOscuro: rgb(233,287,2);
+    --blanco: #FFF;
+    --negro: #000;
+}
+html {
+  box-sizing: border-box;
+  font-size: 62.5%;/*para trabajar con rem*/
+}
+*, *:before, *:after {
+  box-sizing: inherit;
+}
+
+/*Globales*/
+body{
+    background-color: var(--primario);
+    font-size: 1.6rem;
+    line-height: 1.5;/*interlineado*/
+    font-family: "Staatliches", sans-serif;/*google fonts link hader*/
+    font-weight: 400;
+    font-style: normal;
+}
+
+p{
+    font-size: 1.8rem;
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--blanco);
+}
+
+a {
+    text-decoration: none;/*elimina el subrallado*/
+}
+img{
+   width: 100%;
+}
+.contendor{
+    max-width: 120rem;
+    margin: 0 auto;/*para centrar*/
+}
+h1,h2,h3{
+    text-align: center;
+    color: var(--secundario);
+     font-family: "Staatliches", sans-serif;
+}
+h1{
+    font-size: 4rem;
+}
+h2{
+    font-family: 3.2rem;
+}
+h3{
+    font-size: 2.4rem;
+}
+/*Header*/
+.header{
+    display: flex;
+    justify-content: center;/*centra horizontalmente el contenedor del logo*/
+}
+.header__logo{
+    margin: 3rem 0;/*arriba, abajo 3 ..dere y izq 0...sin coma para separar---centra el logo*/
+}
+
+/*Navegacion*/
+.navegacion{    /*bloque BEM-contenedor-*/
+    background-color: var(--primarioOscuro);
+    padding: 1rem 0;
+    display: flex;
+    justify-content: center;/*centra horizontalmente,se requiere del display flex*/
+    gap: 2rem;/*separa los elementos"Tienda Nosotros"*/
+}
+.navegacion__enlace{/*elemento del bloque*/
+    font-family: "Staatliches", sans-serif;
+    color: var(--blanco);
+    font-size: 3rem;
+
+}
+.navegacion__enlace--activo,/*bloque=navegacion enlace=elemento activo=modificador BEM*/
+.navegacion__enlace:hover{
+    color: var(--secundario);
+}
+
+
+/**GRID**/
+.grid{  /**posicionar elementos**/
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);/**crea 2 columnas*/
+    gap: 2rem;/*2rem hacia los cuatro lados */
+}
+
+@media (min-width: 768px) { /*pantalla de 768px hacia arriba*/
+    .grid{
+         grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* ctrl + ship + p para la creacion de user snippets / css.json
+
+	"Crea un Media Querie": {
+		"prefix": "mq",
+		"body": "@media (min-width: $1) {\n    $2\n}"
+	}
+        */
+
+/*PRODUCTO*/
+.producto{
+    background-color:var(--primarioOscuro);
+    padding: 1rem;
+}
+
+.producto__informacion{
+
+}
+.producto__nombre{
+    font-size: 4rem;
+}
+.producto__precio{
+    font-size: 2.5rem;
+    color: var(--secundario);
+}
+.producto__nombre,
+.producto__precio{
+    font-family: "Staatliches", sans-serif;
+     margin: 1rem 0;/*reduce el margen del parrafo arriba y abajo en 1 L yR en 0*/
+    text-align: center;
+    line-height: 1.2;/*interlineado*/
+}
+
+
+/*FOOTER*/
+.footer{
+background-color: var(--primarioOscuro);
+padding: 1rem 0;/*arr aba 1rem dere izq 0*/
+margin-top: 2rem;
+}
+.footer__texto{
+    font-family: "Staatliches", sans-serif;
+    text-align: center;
+    font-size: 2.2rem;
+    color: var(--blanco);
+}
+/*GRAFICOS*/    /*bloque elemento modificador*/
+.grafico{
+    min-height: 30rem;/*altura minima pantalla pequeña*/
+    background-repeat: no-repeat;
+    background-size: cover;/*ocupa todo el espacio disponible*/
+    grid-column: 1/3;/* de columna 1 a la 3*/
+}
+
+.grafico--camisas{/*Modificador camisa pantalla chica*/
+    grid-row: 2/3;/*de las fila dos a la 3*/
+    
+    background-image: url(../img/grafico1.jpg);
+    
+}
+.grafico--node{
+    background-image: url(../img/grafico2.jpg);
+    
+}
+
+@media (min-width:768px ) {/*pantalla grande*/
+  .grafico--node{/*modificador node*/
+    grid-row: 5/6;
+    grid-column: 2/4;
+}  
+}
+
+/*NOSOTROS*/
+.nosotros{/*dos filas pantalla chica*/
+    display: grid;
+    grid-template-rows: repeat(2, auto);/*toma tamaño fila auto=automaticamente no lo deja fijo*/
+}
+
+@media (min-width: 768px) {/*2 columnas pantalla grande*/
+  .nosotros{
+    grid-template-columns: repeat(2, 1fr);/*2 columanas de 1fr*/
+    column-gap: 2rem;
+}  
+}
+
+.nosotros__imagen{/*la imagen ocupa las dos filas pantalla chica*/
+    grid-row: 1/2;
+    
+}
+
+@media (min-width: 768px) {/*la img ocupa la columna de la 2 a 3 pantalla grande*/
+    .nosotros__imagen{
+        grid-column: 2/3;
+    }
+}
+
+/**BLOQUES**/
+
+
+.bloques{
+   display: grid;
+   grid-template-columns: repeat(2, 1fr);
+   gap: 2rem;
+}
+@media (min-width: 768px) {/*pantalla grande*/
+    .bloques{
+       grid-template-columns: repeat(4, 1fr);/*4 columnas*/
+    }
+}
+.bloque{
+    text-align: center;
+}
+
+.bloque__titulo{/**mejora presentacion h3 titulo*/
+    margin: 0;
+}
+/*PAGINA DEL PRODUCTO**/
+
+@media (min-width: 768px) {
+    .camisa{
+        display: grid;
+        grid-template-columns:repeat(2, 1fr);
+        column-gap: 2rem;
+    }
+}
+.formulario{/*bloque de formulario grid posicionamiento*/
+    display: grid;
+    grid-template-columns:repeat(2, 1fr);
+    gap: 2rem;
+}
+.formulario__campo{/*campos de formulario*/
+    border-color: var(--primarioOscuro);
+    border-width: 1rem;
+    border-style: solid;
+    /*border: 1rem solid var(--primarioOscuro); misma forma**/
+    background-color:var(--primarioOscuro);/*fondo campo formulario*/
+    color: var(--blanco);
+    font-size: 2rem;
+    font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+    padding: 1rem;
+    
+}
+.formulario__submit{
+    font-family: "Staatliches", sans-serif;
+    background-color: var(--secundario);
+    border: none;
+    border-radius: 1rem;
+    font-size: 2rem;
+    padding: 2rem;
+    transition: backgroun-color .3s ease;
+    transition:  font-size;
+    grid-column: 1/3;/*es necesario llamar display grid en el bloque =.formulario*/
+}
+
+.formulario__submit:hover{
+    font-size: 2.4rem;
+    cursor: pointer;
+    background-color: var(--secundarioOscuro);
+}
